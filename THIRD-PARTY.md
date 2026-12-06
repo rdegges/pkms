@@ -43,14 +43,14 @@ SOFTWARE.
 ## PDFium (embedded as pdfium.wasm; BSD-3-Clause + Apache-2.0)
 
 **Which PDFium build this is:** `pdfium.wasm` ships inside
-github.com/klippa-app/go-pdfium v1.21.4 (at `internal/pdfium_wasm/pdfium.wasm`;
+github.com/klippa-app/go-pdfium v1.21.5 (at `internal/pdfium_wasm/pdfium.wasm`;
 it lived at `webassembly/pdfium.wasm` through v1.20.x) and is PDFium build
-`8111` (the numbering pdfium-binaries publishes as `chromium/8111`; go-pdfium
-commit "Update Pdfium to 8111", 2026-10-21 — the last commit touching the blob
-before v1.21.4; go-pdfium's release notes record Emscripten 6.0.13). Recorded
+`8165` (the numbering pdfium-binaries publishes as `chromium/8165`; go-pdfium
+commit "Bump pdfium to 8165", 2026-11-17 — the last commit touching the blob
+before v1.21.5; go-pdfium's release notes record Emscripten 6.0.13). Recorded
 because govulncheck cannot see inside the wasm blob: "does CVE-X affect the
-embedded parser" resolves against PDFium build 8111. (Previously: build `7881`
-in go-pdfium v1.19.8.)
+embedded parser" resolves against PDFium build 8165. (Previously: build `8111` in
+go-pdfium v1.21.4, `7881` in v1.19.8.)
 
 Verbatim copy of https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE:
 

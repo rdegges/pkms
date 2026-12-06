@@ -834,15 +834,15 @@ wrapper so users never fight `security`/`secret-tool` syntax.
 
 | module | version | role |
 | --- | --- | --- |
-| github.com/emersion/go-imap/v2 | v2.0.0-beta.8 | IMAP client (no stable v2 yet; pin exact) |
+| github.com/emersion/go-imap/v2 | v2.0.0-beta.9 | IMAP client (no stable v2 yet; pin exact) |
 | github.com/emersion/go-sasl | v0.0.0-20241020182733-b788ff22d5a6 | SASL (no tags exist; pinned commit) |
 | github.com/emersion/go-message | v0.18.2 | MIME parsing (RFC 2047, charset decode) |
-| codeberg.org/readeck/go-readability/v2 | v2.1.2 | readability (go-shiori original **archived 2025-12-30**) |
+| codeberg.org/readeck/go-readability/v2 | v2.1.3 | readability (go-shiori original **archived 2025-12-30**) |
 | github.com/JohannesKaufmann/html-to-markdown/v2 | v2.5.2 | HTML → markdown (input must be UTF-8 first) |
-| github.com/mmcdole/gofeed | v1.4.0 | RSS/Atom/JSON feeds (`*Parsed` dates are nil-able) |
+| github.com/mmcdole/gofeed | v1.5.0 | RSS/Atom/JSON feeds (`*Parsed` dates are nil-able) |
 | github.com/zalando/go-keyring | v0.2.8 | secrets (already pinned §13) |
-| golang.org/x/net | v0.57.0 | html/charset decoding |
-| golang.org/x/term | v0.45.0 | no-echo secret prompt (`pkms secret set`) |
+| golang.org/x/net | v0.63.0 | html/charset decoding |
+| golang.org/x/term | v0.48.0 | no-echo secret prompt (`pkms secret set`) |
 
 Implementation notes that bind: go-imap commands are pipelined — every call
 needs `.Wait()`/`.Collect()`; readability v2 exposes accessor methods +
