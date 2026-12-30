@@ -1,0 +1,29 @@
+# Decisions
+
+- **August 3, 2026 -- Keep LLMs out of the binary.** If a feature needs a model to be correct, it lives in the agent layer or a user hook. The binary stays deterministic: same input, same output.
+- **August 3, 2026 -- Build it in Go as a single static binary.** The trade-off is writing our own lint rule walker over the goldmark AST instead of inheriting remark-lint.
+- **August 3, 2026 -- Make organization profiles data, not code.** A profile is a directory of folder and filename templates, JSON Schemas, and lint config. PARA is the default, and other systems can be added as files.
+- **August 3, 2026 -- Support many vaults from one config.** Multi-vault is a loop over the same code path, so it costs almost nothing and is a core differentiator.
+- **August 3, 2026 -- Only auto-fix what is unambiguous.** `lint --fix` applies idempotent repairs with one possible answer. Anything that needs judgment, such as an ambiguous date, is reported and never guessed.
+- **August 3, 2026 -- Make undo operation-scoped.** `pkms undo` reverts only the files on that operation's write list, so it never rolls back edits you made at the same time.
+- **August 3, 2026 -- Push snapshots, never pull.** Each machine pushes to its own `snapshots/<hostname>` branch, so there is nothing to merge. Git is the time machine, not the sync engine.
+- **August 3, 2026 -- Shell out to system `git`.** go-git v6 was alpha-only, and v5 had open performance and correctness issues on the snapshot workload. The cost is needing Git 2.30 or newer for snapshots.
+- **August 3, 2026 -- Acknowledge an ingested record only after its note is written.** A crash is recovered by fetching again and deduplicating, so no note is lost or duplicated. Records that fail their schema are quarantined outside the vault, where they never sync.
+- **August 3, 2026 -- Keep secrets out of config.** They come from the OS keyring, then `PKMS_*` environment variables, then a `password_cmd` run without a shell.
+- **August 3, 2026 -- Follow the XDG paths literally on every Unix platform.** The `adrg/xdg` library was dropped because it uses `~/Library/Application Support` on macOS, which breaks the documented config path.
+- **August 3, 2026 -- Release with GoReleaser and a Homebrew cask.** GoReleaser deprecated `brews` in favor of casks. Casks are macOS-only, so Linux users install from the release archives or `go install`.
+- **August 3, 2026 -- Keep IMAP strictly read-only.** `pkms` never marks mail as read and never deletes it.
+- **August 3, 2026 -- Name the PARA capture folder `_Inbox`.** The leading underscore puts it at the top of Obsidian's file explorer. A `+` prefix sorts lower, and emoji prefixes cause autocomplete and sync problems.
+- **August 3, 2026 -- Turn bare URLs into links before converting HTML to Markdown.** Escaping Markdown characters broke bare URLs, and turning escaping off let a stray `_` or `*` in prose become formatting. Linking URLs first allows smart escaping without breaking them.
+- **August 9, 2026 -- Store attachments up to 5 MB in the vault, and larger ones outside it.** The plan said 25 MB, but Obsidian Sync's Standard plan caps files at 5 MB. Larger downloads go to a content-addressed store, and larger local files are referenced in place.
+- **August 9, 2026 -- Extract PDF text in a separate process.** The first PDF library could panic, loop forever, or print file contents to stdout on bad input. A child process can be killed on a timeout, and a failed extraction still leaves a note with the PDF stored.
+- **August 9, 2026 -- Run media hooks only for one-shot ingest.** `probe_cmd` and `transcribe_cmd` never run on scheduled sources, because cron should not run ten-minute commands against hostile email attachments.
+- **August 10, 2026 -- Ship the agents as a Claude Code plugin in this repo.** Keeping them next to the CLI lets tests check that every `pkms` command in a prompt exists in the same commit.
+- **August 10, 2026 -- Make `pkms mcp` read-only.** A host that connects over MCP has none of the plugin's safety protocol, so it gets `query`, `lint`, and `profile_show`, and no write tools.
+- **August 14, 2026 -- Treat invalid UTF-8 and control bytes in a note as an error.** They passed `lint` and `doctor` silently, and `query --json` then misreported what the vault contained. They are never auto-fixed, because stripping bytes is destructive.
+- **August 14, 2026 -- Freeze the PDF readability bar before testing a replacement library.** The pass criteria and the size and speed budgets were set first, so a library is adopted or rejected by measurement and not by demo.
+- **August 16, 2026 -- Adopt PDFium, compiled to WebAssembly, for PDF text.** It read 9 of 9 text-bearing PDFs in the test corpus, and the old library read 3. It needs no cgo or system packages. It adds about 10 MiB to the binary.
+- **August 17, 2026 -- Cache the compiled PDFium module on disk.** Compiling it took most of the time in each extraction. A broken or unusable cache can slow an extraction down but never fail it.
+- **August 18, 2026 -- Fail on malformed lint config.** A bad pattern or an unknown note type used to match nothing, so the run stayed green while checking less than configured. These mistakes now stop the run.
+- **August 24, 2026 -- Make `doctor` and `lint` share one config validator.** `doctor` could call a vault healthy when `lint` refused to run on it. Running the same validation means they cannot disagree.
+- **August 24, 2026 -- Enforce indexes from the profile's `[[indexes]]` declarations.** One `index-complete` rule replaces three per-index rules and their duplicated config. A config that still names a retired rule fails loudly.
